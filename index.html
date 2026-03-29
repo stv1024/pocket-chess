@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1565C0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>口袋象棋</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================== MENU SCREEN ===================== -->
+  <div id="screen-menu" class="screen">
+    <div class="menu-title">
+      <div class="menu-chess-icon">♟️</div>
+      <h1>口袋象棋</h1>
+      <p class="subtitle">Pocket Chess</p>
+    </div>
+
+    <div class="menu-buttons">
+      <button id="btn-pvp" class="menu-btn primary">
+        <span class="btn-icon">👥</span>
+        <span class="btn-label">双人对战</span>
+        <span class="btn-sub">两人同机轮流下棋</span>
+      </button>
+      <button id="btn-pve" class="menu-btn secondary">
+        <span class="btn-icon">🤖</span>
+        <span class="btn-label">人机对战</span>
+        <span class="btn-sub">挑战AI对手</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== GAME SCREEN ===================== -->
+  <div id="screen-game" class="screen">
+
+    <!-- Header -->
+    <div class="game-header">
+      <button id="btn-home" class="btn-icon-only" title="返回主页">🏠</button>
+
+      <div class="turn-display">
+        <div id="turn-indicator" class="turn-dot"></div>
+        <span id="turn-text">白方回合</span>
+      </div>
+
+      <button id="btn-undo" class="undo-btn" title="悔棋">↩ 悔棋</button>
+    </div>
+
+    <!-- Captured by white (black pieces captured) -->
+    <div class="captured-bar">
+      <span class="captured-label">白吃:</span>
+      <span id="captured-by-white"></span>
+    </div>
+
+    <!-- Chess Board -->
+    <div class="board-wrapper">
+      <div id="board"></div>
+    </div>
+
+    <!-- Captured by black (white pieces captured) -->
+    <div class="captured-bar">
+      <span class="captured-label">黑吃:</span>
+      <span id="captured-by-black"></span>
+    </div>
+
+    <!-- Footer -->
+    <div class="game-footer">
+      <div id="ai-thinking">
+        <span>AI思考中</span>
+        <div class="thinking-dot"></div>
+        <div class="thinking-dot"></div>
+        <div class="thinking-dot"></div>
+      </div>
+      <button id="btn-restart" class="restart-btn">🔄 重新开始</button>
+    </div>
+
+  </div>
+
+  <!-- ===================== PROMOTION MODAL ===================== -->
+  <div id="promotion-modal" class="modal modal-overlay">
+    <div class="modal-card">
+      <div class="modal-title">兵升变</div>
+      <div class="modal-subtitle">请选择升变的棋子</div>
+      <div class="promotion-choices">
+        <!-- Filled dynamically by game.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== GAME OVER MODAL ===================== -->
+  <div id="gameover-modal" class="modal modal-overlay">
+    <div class="modal-card">
+      <div class="gameover-emoji">🏆</div>
+      <div class="gameover-title">游戏结束</div>
+      <div class="gameover-subtitle"></div>
+      <div class="gameover-buttons">
+        <button id="btn-gameover-restart" class="btn btn-primary">再来一局</button>
+        <button id="btn-gameover-home" class="btn btn-secondary">返回主页</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/engine.js"></script>
+  <script src="js/pieces.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
